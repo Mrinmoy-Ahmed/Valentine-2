@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Farnaz ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* A softer, pastel gradient background */
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6ea 100%);
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden; /* Important for the floating hearts */
+        }
+
+        /* CSS for the floating background hearts */
+        .heart-bg {
+            position: absolute;
+            color: #ffb3c1;
+            opacity: 0.3;
+            z-index: -1; /* Behind everything */
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            /* Makes it look like a cute card */
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 30px;
+            /* Soft pink border and shadow */
+            border: 4px solid #ffc2d1;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+            max-width: 85%;
+            width: 380px;
+            position: relative;
+            z-index: 10;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            /* Using the handwritten font for header */
+            font-family: 'Pacifico', cursive;
+            color: #ff758f;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+        }
+
+        p.subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            border: 3px solid #fff0f5;
+        }
+
+        .buttons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 65px;
+        }
+
+        button {
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn {
+            /* Cute pastel mint green */
+            background-color: #88d8b0;
+            color: white;
+            box-shadow: 0 6px 15px rgba(136, 216, 176, 0.4);
+            z-index: 10;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background-color: #76c49e;
+        }
+
+        #noBtn {
+            /* Cute pastel coral/pink */
+            background-color: #ff8fab;
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 143, 171, 0.4);
+            position: absolute;
+            left: 50%;
+            transform: translateX(25px);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 8 + 's'; // 8-13 seconds
+            heart.style.top = '100vh';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+        setInterval(createHeart, 600); // Create a new heart every 600ms
+    </script>
+
+
+    <div class="container">
+        <div id="question-screen">
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNXdob2V0NXBnNjBwamVlNWFnc2FrNzNjZDUwOWxqN2IydGJwMXV5eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mRvzQIDr0gHCz82SV0/giphy.gif" alt="Cute Bear with Flowers">
+            <h1>Farnaz, will you be my Valentine?</h1>
+            <p class="subtitle">Please say yes! 🥺👉👈</p>
+            <div class="buttons">
+                <button id="yesBtn" onclick="accept()">Yes! 🥰</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen" class="hidden">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyNDAxenN0aDd6bWZjazB4eWc1cmUzNGh2YXpwYTJyczlhajJlOWN2dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wvYNSqBAMDVx8CEYkt/giphy.gif" alt="Happy Cat">
+            <h1>YAY! You made me the happiest! 💖</h1>
+            <p class="subtitle" style="color: #ff758f; font-weight: bold;">I Lovee Youu Soo Muchhh</p>
+        </div>
+    </div>
+
+    <script>
+        const phrases = [
+            "Nice try..",
+            "Nope!",
+            "Try again Farnaz!",
+            "Really? 🥺",
+            "Think again!",
+            "Missed me!",
+            "Wrong button!",
+            "Don't break my heart..",
+            "Click the Green one!"
+        ];
+
+        function moveButton() {
+            var btn = document.getElementById('noBtn');
+            
+            // Change text
+            var randomIndex = Math.floor(Math.random() * phrases.length);
+            btn.innerText = phrases[randomIndex];
+
+            // Calculate position
+            // Using slightly smaller bounds to keep it away from edges
+            var x = Math.random() * (window.innerWidth - btn.offsetWidth - 50) + 25;
+            var y = Math.random() * (window.innerHeight - btn.offsetHeight - 50) + 25;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.transform = "none";
+        }
+
+        function accept() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('success-screen').classList.remove('hidden');
+            // Change the card border color on success
+            document.querySelector('.container').style.borderColor = "#88d8b0";
+        }
+    </script>
+
+</body>
+</html>
